@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm Response</title>
+</head>
+
+<body>
+
+<div class="container">
+
+<h3>Confirm Action</h3>
+
+<p>Have you contacted this lead?</p>
+
+<select id="status">
+  <option value="responded">Yes, contacted</option>
+  <option value="not_responded">Not yet</option>
+</select>
+
+<br><br>
+
+<div id="reasonBox" style="display:none;">
+  <label>Reason:</label>
+  <select id="reason">
+    <option value="busy">Busy</option>
+    <option value="network">Network issue</option>
+    <option value="missed">Missed notification</option>
+  </select>
+</div>
+
+<br>
+
+<button onclick="submitResponse()">Submit</button>
+
+</div>
+
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const lead_id = urlParams.get('lead_id');
+
+document.getElementById("status").addEventListener("change", function() {
+  if(this.value === "not_responded"){
+    document.getElementById("reasonBox").style.display = "block";
+  } else {
+    document.getElementById("reasonBox").style.display = "none";
+  }
+});
+
+function submitResponse(){
+
+  const status = document.getElementById("status").value;
+  const reason = document.getElementById("reason").value;
+
+  fetch("YOUR_WEBHOOK_URL", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      lead_id: lead_id,
+      status: status,
+      reason: reason
+    })
+  });
+
+  alert("Submitted successfully");
+}
+</script>
+
+</body>
+</html>
